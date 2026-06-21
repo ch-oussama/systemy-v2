@@ -1,0 +1,133 @@
+const csMaps = [
+  {
+    name: "Dust 2",
+    aliases: ["dust2", "دست", "دست2", "dust 2", "ديست تو" , "ديست 2" , "ديست" , "dust"],
+    images: [
+      "https://cdn.discordapp.com/attachments/1445463116241440941/1486082437372051476/cGc.png?ex=69c4359f&is=69c2e41f&hm=6cfa6789e0012f0c40c99baedb616c6efee1ed5fc85b773c58a01e4b42237b58&",
+      "https://cdn.discordapp.com/attachments/1486003462641815643/1486456163523362916/NzE3My5qcGc.png?ex=69c591ae&is=69c4402e&hm=a31caacb9726ba94c2bccba4ab88b8b12211ebe602ac885de378ff639bdb2b35&",
+      "https://cdn.discordapp.com/attachments/1486003462641815643/1486456120548524083/NzIwOS5qcGc.png?ex=69c591a4&is=69c44024&hm=f6d97f9df57b116daa13b97f8ef695e37d5c1a58d0d49e0c6fa93961205f4e84&"
+    ]
+  },
+  {
+    name: "Mirage",
+    aliases: ["mirage", "ميراج", "مراج"],
+    images: [
+      "https://cdn.discordapp.com/attachments/1445463116241440941/1486082310796349602/aWQtbGFyZ2UuanBn.png?ex=69c43580&is=69c2e400&hm=0ccec51e292712e9ae2434a9c7e68c146116cb5f7efcc5adfa7b635a34b6c17f&",
+      "https://cdn.discordapp.com/attachments/1486003462641815643/1486458380020224221/cGc.png?ex=69c593be&is=69c4423e&hm=9268e7cfb9cf7ef9e01e82b4d30b0781ecf4ec0930944fb973b32ded58f86d8c&",
+      "https://cdn.discordapp.com/attachments/1486003462641815643/1486458380641112334/PTEuNQ.png?ex=69c593bf&is=69c4423f&hm=6b95c18995f28bb0b17227d286b2e1ed06a2b3d0d4a7e7097f566a4eb001bdc8&"
+    ]
+  },
+  {
+    name: "Inferno",
+    aliases: ["inferno", "انفرنو", "إنفرنو"],
+    images: [
+      "https://cdn.discordapp.com/attachments/1445463116241440941/1486083675904016655/ZDZiYmUwZmJiMWY5.png?ex=69c436c6&is=69c2e546&hm=7e9d5f8e78e1636a3dbf348a08d5a5853eaebf56798f2f454348b871d77907f7&",
+      "https://cdn.discordapp.com/attachments/1486003462641815643/1486458937506140431/NjEzZThkYjIzNjk5.png?ex=69c59443&is=69c442c3&hm=071ecd2f38e23fd3e37a8c1b073a25288718d5b0c6eb674be43b99f3dfa1b673&",
+      "https://cdn.discordapp.com/attachments/1486003462641815643/1486459872882069554/MjEzNjYxZTJkMmNh.png?ex=69c59522&is=69c443a2&hm=dd18157dcd6209c1e38d7a76e2ab6d641542da02d92ebe3887f0a065511f0f0b&"
+    ]
+  },
+  {
+    name: "Nuke",
+    aliases: ["nuke", "نيوك"],
+    images: [
+      "https://cdn.discordapp.com/attachments/1445463116241440941/1486083588800778380/Zw.png?ex=69c436b1&is=69c2e531&hm=5a71047b08d5f2027fc035ab484bf3219a2a4a140ff3f44de71b7f25c03b92c1&",
+      "https://cdn.discordapp.com/attachments/1486003462641815643/1486458381970706442/Y3RzLmpwZw.png?ex=69c593bf&is=69c4423f&hm=fec6228d7261bb3087ca54a44574eeeb70f3c3ca19ef2b880d8ae4dcf498a59d&",
+      "https://cdn.discordapp.com/attachments/1486003462641815643/1486458382570356776/XzIuUE5H.png?ex=69c593bf&is=69c4423f&hm=800c28ff0501e86ee67810643309f3d1375e01b69b75151a7b595072dd81a6bc&"
+    ]
+  },
+  {
+    name: "Vertigo",
+    aliases: ["vertigo", "فرتيقو", "فيرتيجو"],
+    images: [
+      "https://cdn.discordapp.com/attachments/1445463116241440941/1486082803568218254/YWQ.png?ex=69c435f6&is=69c2e476&hm=8cc37a1d859a336b3ba3cb3c0d7aaf426401eb54ede195cd56d4a7a6168f7d07&",
+      "https://cdn.discordapp.com/attachments/1486003462641815643/1486459082335453236/cGc.png?ex=69c59466&is=69c442e6&hm=f6f115aef4b1c6e9e944fe6485fcfd49499378db39ee8120c7b1cf6576de2e7e&",
+      "https://cdn.discordapp.com/attachments/1486003462641815643/1486459082931175595/Y3Qtc3Bhd24uanBn.png?ex=69c59466&is=69c442e6&hm=5535156efaafa390366b4524a1a874da7109353dd49efc03836d4a35a9e9d9fa&"
+    ]
+  },
+  {
+    name: "Overpass",
+    aliases: ["overpass", "اوفر باس", "اوفرباس"],
+    images: [
+      "https://cdn.discordapp.com/attachments/1445463116241440941/1486082723075457044/c3MyLndlYnA.png?ex=69c435e3&is=69c2e463&hm=26f2a7f5bcb217b4a2c775d0db20c90fe29e60d87ee701af966e5ac4f09fb1ee&",
+      "https://cdn.discordapp.com/attachments/1486003462641815643/1486459249654759485/YXZpZg.png?ex=69c5948e&is=69c4430e&hm=e6c3ec8388bf05a4bae1c0e5a9892ce74cf8073443ab694c36d92f10277f0ddc&",
+      "https://cdn.discordapp.com/attachments/1486003462641815643/1486459250216538222/cGc.png?ex=69c5948e&is=69c4430e&hm=60ff7296735cef838f7865c6a911e529d2658932723ea46ff9bc645d5b78994e&"
+    ]
+  },
+  {
+    name: "Ancient",
+    aliases: ["ancient", "انشنت", "إنشنت"],
+    images: [
+      "https://cdn.discordapp.com/attachments/1445463116241440941/1486082639600418967/cGc.png?ex=69c435cf&is=69c2e44f&hm=cee9afba65345c8881536125a2070344122eef0b9eec65c62f685c060d636d9e&",
+      "https://cdn.discordapp.com/attachments/1486003462641815643/1486458382922682592/Zw.png?ex=69c593bf&is=69c4423f&hm=9840d1894e7e3959d87b6269760240854cda326ddc11133ec056f7b7fda59ae1&",
+      "https://cdn.discordapp.com/attachments/1486003462641815643/1486458383576989926/NTcuanBn.png?ex=69c593bf&is=69c4423f&hm=7a75da40ce3a37efbfad10c5e1c9683cac768f13849ed0ba0e02f6492b360afe&"
+    ]
+  },
+  {
+    name: "Anubis",
+    aliases: ["anubis", "انوبيس", "أنوبيس"],
+    images: [
+      "https://cdn.discordapp.com/attachments/1445463116241440941/1486082558784438343/Ny5qcGc.png?ex=69c435bc&is=69c2e43c&hm=28b0545ffa8372887c44a37dfab307a472cb866cada3951886ae62bc8d3937dc&",
+      "https://cdn.discordapp.com/attachments/1486003462641815643/1486458381152813186/anBn.png?ex=69c593bf&is=69c4423f&hm=b6fef96d17cad3933511d5816c4d9b64cab21cbfebaf107aaaf2e4e554d89557&",
+      "https://cdn.discordapp.com/attachments/1486003462641815643/1486458381458866367/MC5qcGc.png?ex=69c593bf&is=69c4423f&hm=5a72094daf33298388c29d6b55e20fac11f084ab9a0a1a90988dbd9915a3801b&"
+    ]
+  }
+];
+
+
+
+const weaponList = [
+  // Rifles
+  { name: "AK-47", aliases: ["ak47", "ak 47", "ak", "اي كي", "كلاش", "كلاشينكوف"], image: "https://cdn.discordapp.com/attachments/1486003462641815643/1486462651252084877/cG5n.png?ex=69c597b9&is=69c44639&hm=c5bba59eac65a30b17024756ac21eb3f3d5b0b49776fa54a97f6f7f0cf88abc3&" },
+  { name: "M4A4", aliases: ["m4a4", "ام 4"], image: "https://cdn.discordapp.com/attachments/1486003462641815643/1486462748664533022/cG5n.png?ex=69c597d0&is=69c44650&hm=091283916fbc9dc405f079b093528a91a5590f9314e9ae6b8b43aed4277df36d&" },
+  { name: "M4A1-S", aliases: ["m4a1-s", "m4a1 s", "m4a1", "ام 4 كاتم"], image: "https://cdn.discordapp.com/attachments/1486003462641815643/1486463259774025968/LnBuZw.png?ex=69c5984a&is=69c446ca&hm=d5031f022d21054857482c3f73400fc1c9ce115d45913fc477b80368f292d6d4&" },
+  { name: "AWP", aliases: ["awp", "اوب", "أوب"], image: "https://cdn.discordapp.com/attachments/1486003462641815643/1486462814368436265/LndlYnA.png?ex=69c597e0&is=69c44660&hm=f8190f530d48e7a180c22f19e882837b7595bf93c69e00624de8bb3409e1ca9f&" },
+  { name: "Desert Eagle", aliases: ["desert eagle", "deagle", "نسر", "ديجل", "ديقل"], image: "https://cdn.discordapp.com/attachments/1486003462641815643/1486462918219403304/YXV0bz1mb3JtYXQ.png?ex=69c597f8&is=69c44678&hm=f87b5465a495ac502e22c81bcfbaa9e93d80247c2331cb902a05440c6c97e391&" },
+  { name: "USP-S", aliases: ["usp-s", "usp s", "usp", "يوسب"], image: "https://cdn.discordapp.com/attachments/1486003462641815643/1486463378213048500/YXV0bz1mb3JtYXQ.png?ex=69c59866&is=69c446e6&hm=ed730a35992b12c1fcd4b1fb68cf38fd9bfaf1b30131e5fff325c56e4a1d771f&" },
+  { name: "Glock-18", aliases: ["glock-18", "glock", "جلوك", "قلوك"], image: "https://cdn.discordapp.com/attachments/1486003462641815643/1486463472928686231/YXV0bz1mb3JtYXQ.png?ex=69c5987d&is=69c446fd&hm=0969ba37379d9e60b73a4d06bded1db254292600a0cb3067cfabdbbb249df867&" },
+  { name: "AUG", aliases: ["aug", "اوج", "أوج"], image: "https://cdn.discordapp.com/attachments/1486003462641815643/1486463670291661032/bWQucG5n.png?ex=69c598ac&is=69c4472c&hm=ad93ac3b28479ef3e73715cbf33ecc37b090824dbffe6c324c31698dfcfd1590&" },
+  { name: "SG 553", aliases: ["sg 553", "sg", "كريق", "كريغ"], image: "https://cdn.discordapp.com/attachments/1486003462641815643/1486463621356720401/LndlYnA.png?ex=69c598a0&is=69c44720&hm=1bc9e18ea911e8bd02e59deae98c715fa91357349f38b68e98c9492b57037c78&" },
+  { name: "FAMAS", aliases: ["famas", "فاماس"], image: "https://cdn.discordapp.com/attachments/1486003462641815643/1486463752764129400/OTNmY3Rr.png?ex=69c598bf&is=69c4473f&hm=45f2629b65bfea32f213e59dce129b1e294351b2ee30ceaf94662869aa45088a&" },
+  { name: "Galil AR", aliases: ["galil", "جليل", "قاليل"], image: "https://cdn.discordapp.com/attachments/1486003462641815643/1486463802861027530/Zw.png?ex=69c598cb&is=69c4474b&hm=8597dcd71e7f7148f249b954784a7af424f2e5b21d469e4e440f8ec1f2f0c6e5&" },
+  { name: "SSG 08", aliases: ["ssg", "ssg 08", "سكاوت", "scout"], image: "https://cdn.discordapp.com/attachments/1486003462641815643/1486463895760535713/NHgyNzQud2VicA.png?ex=69c598e1&is=69c44761&hm=37a3835bd480a58414223da7a458deedf9491d5254044605dbf1c8dfb8a7398d&" },
+  { name: "MAC-10", aliases: ["mac-10", "mac10", "ماك 10", "ماك"], image: "https://cdn.discordapp.com/attachments/1486003462641815643/1486463973942362252/Zy5wbmc.png?ex=69c598f4&is=69c44774&hm=bdaa352284349283f40bba04441f0cb0fb946dcca8b31c46fafd5b0ddc1951ed&" },
+  { name: "MP9", aliases: ["mp9", "ام بي 9"], image: "https://cdn.discordapp.com/attachments/1486003462641815643/1486464158563303636/LnBuZw.png?ex=69c59920&is=69c447a0&hm=a3b24770de2d7d3c6ed565a1c9b7655b19058be714e7267efe78d3a84c0ce773&" },
+  { name: "P90", aliases: ["p90", "بي 90"], image: "https://cdn.discordapp.com/attachments/1486003462641815643/1486464202259562536/NDM1LndlYnA.png?ex=69c5992a&is=69c447aa&hm=43a95aa55fb9c2384519ff6c1fc8fdc657b6221f1e41208d66a040ccd3cde34a&" },
+  { name: "MP7", aliases: ["mp7", "ام بي 7"], image: "https://cdn.discordapp.com/attachments/1486003462641815643/1486464303736295565/Tnk3dGc.png?ex=69c59943&is=69c447c3&hm=5c4c8d7c6fefa0e279fdc4ba5c38ce8433df23a7d24c5a809c8193d7d4f88902&" },
+  { name: "UMP-45", aliases: ["ump-45", "ump", "يومب", "يومب 45"], image: "https://cdn.discordapp.com/attachments/1486003462641815643/1486466671408447539/NTE1OQ.png?ex=69c59b77&is=69c449f7&hm=7eadad5a7da2396a28b4a51e874375ee59fb3c5840f78328d49f9cd1402db8de&" },
+  { name: "PP-Bizon", aliases: ["p90", "bizon", "بايزون", "بيزون"], image: "https://cdn.discordapp.com/attachments/1486003462641815643/1486466741856112690/R29YdVY3eXJUSVQ.png?ex=69c59b88&is=69c44a08&hm=520bbb593f459b3348bcd8f7fa951b45490d8402d36762c13f2d7d8c9dfc2456&" },
+  { name: "Negev", aliases: ["negev", "نيجيف", "نيغف"], image: "https://cdn.discordapp.com/attachments/1486003462641815643/1486464531810226326/MjU5LndlYnA.png?ex=69c59979&is=69c447f9&hm=a293410e40dae6e66f297f896a98f75dac1fb0c223fec0078e0d23916f2fe0cb&" },
+  { name: "M249", aliases: ["m249", "رشاش كبير", "ام 249"], image: "https://cdn.discordapp.com/attachments/1486003462641815643/1486464592984019144/LndlYnA.png?ex=69c59988&is=69c44808&hm=61486ede121e446e0155e593fc602fe6c215e6a3a13dbe9386ee5254696cc92d&" },
+  { name: "Nova", aliases: ["nova", "نوفا"], image: "https://cdn.discordapp.com/attachments/1486003462641815643/1486464666296389853/VENy.png?ex=69c59999&is=69c44819&hm=dc45bf1480c41ce71b3d751d9628cb5bc18f41d416ef77570545627ed4ffdb02&" },
+  { name: "XM1014", aliases: ["xm1014", "xm", "شوزن"], image: "https://cdn.discordapp.com/attachments/1486003462641815643/1486464723468681296/LndlYnA.png?ex=69c599a7&is=69c44827&hm=37dbf74f5d9780beb5b1b620bb1bbf0489de32ff849e2f66d86224b43864f05d&" },
+  { name: "MAG-7", aliases: ["mag-7", "mag7", "ماج 7"], image: "https://cdn.discordapp.com/attachments/1486003462641815643/1486464776610517074/bWQucG5n.png?ex=69c599b3&is=69c44833&hm=5be82a90c05377b736ca4ff00236598ea64033ab7e7c8951ee23b54fde4845c7&" }
+];
+
+const csTriviaList = [
+  { question: "كم عدد الجولات اللازمة للفوز في النظام التنافسي المتميز بـ CS2 (دون احتساب التعادل)؟", answer: ["13", "13 جولة", "ثلاثة عشر"] },
+  { question: "ما هو اسم السلاح الذي يمتلك طلقة قناص تستطيع قتل العدو برصاصة واحدة في الجسم (ما عدا الساق)؟", answer: ["awp", "اوب", "أوب"] },
+  { question: "كم ثانية تستغرق تفكيك القنبلة إذا كنت تمتلك جهاز الدفيوز (Defuse Kit)؟", answer: ["5", "5 ثواني", "خمسة"] },
+  { question: "ما هي الشركة المطورة لـ Counter-Strike 2؟", answer: ["valve", "فالف", "ڤالف"] },
+  { question: "كم تكلفة درع الجسم (Kevlar Vest) بدون خوذة بالدولار؟", answer: ["650", "650 دولار", "650$"] },
+  { question: "ما هو اسم العملية التي تسبق انفجار القنبلة (C4) التي يزرعها التيرا (T)؟", answer: ["زرع", "plant", "بلانت"] },
+  { question: "ما اسم القنبلة التي تقوم بحجب الرؤية وتطلق دخاناً كثيفاً؟", answer: ["smoke", "سموك", "دخان"] },
+  { question: "كم عدد اللاعبين كحد أقصى في كل فريق في المباريات التنافسية؟", answer: ["5", "خمسة", "5 لاعبين"] },
+  { question: "السلاح الرشاش الأساسي لفريق التكفيريين (T) والأكثر شهرة في اللعبة؟", answer: ["ak-47", "ak47", "كلاش", "اي كي"] },
+  { question: "كم سعر سلاح الـ AWP بالدولار؟", answer: ["4750", "4750 دولار", "4750$"] },
+  { question: "السلاح الذي يأتي مجاناً للفريق المضاد (CT) كمسدس أساسي هو USP-S وأي مسدس آخر؟", answer: ["p2000", "بي 2000"] },
+  { question: "أعلى رتبة (Rank) في نظام Matchmaking القديمة كانت تسمى؟", answer: ["global elite", "جلوبال اليت", "جلوبال"] },
+  { question: "الشركة التي استحوذت عليها الشركة المطورة للعبة لصنع مود الـ CS أساساً؟", answer: ["half-life", "هاف لايف", "half life"] },
+  { question: "السلاح الذي يشبه الـ AK ولكنه أغلى ويحتوي على Scope تقريب (للتيرا)؟", answer: ["sg 553", "sg", "كريغ", "sg553"] },
+  { question: "ما هو اسم القنبلة التي تصدر وميضاً يعمي اللاعبين مؤقتاً؟", answer: ["flashbang", "فلاش", "فلاشه", "flash"] },
+  { question: "كم ثانية تستغرق القنبلة (C4) لتنفجر بعد زرعها في المباريات التنافسية؟", answer: ["40", "40 ثانية", "اربعين"] },
+  { question: "ما اسم الماب الوحيد في اللعبة الذي تدور أحداثه في بناء مكتبي مكون من طابقين فوق ناطحة سحاب؟", answer: ["vertigo", "فرتيقو", "فيرتيجو"] },
+  { question: "ما هو السلاح الوحيد الذي يمكن إطلاق النار منه تحت الماء بدقة تامة في CS:GO/CS2 القديمة؟", answer: ["glock", "glock-18", "جلوك"] }
+];
+
+const scrambleList = [
+  { word: "c4", scrambled: "4c", name: "C4 (Bomb)" },
+  { word: "defuse", scrambled: "esufed", name: "Defuse" },
+  { word: "overpass", scrambled: "psraoves", name: "Overpass" },
+  { word: "headshot", scrambled: "dhtsehoa", name: "Headshot" },
+  { word: "global", scrambled: "bolagl", name: "Global" },
+  { word: "smoke", scrambled: "mekso", name: "Smoke Grenade" }
+];

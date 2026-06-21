@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Systemy | Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-logo">Systemy</div>
+        <nav>
+            <a href="/" class="nav-link"><i class="fas fa-home"></i> الرئيسية</a>
+            <a href="#" class="nav-link active" onclick="showTab('general')"><i class="fas fa-cog"></i> الإعدادات العامة</a>
+            <a href="#" class="nav-link" onclick="showTab('moderation')"><i class="fas fa-shield-alt"></i> الحماية واللوق</a>
+            <a href="#" class="nav-link" onclick="showTab('staff')"><i class="fas fa-user-tie"></i> تقديم الإدارة</a>
+            <a href="#" class="nav-link" onclick="showTab('events')"><i class="fas fa-gamepad"></i> الفعاليات والترفيه</a>
+            <a href="#" class="nav-link" onclick="showTab('social')"><i class="fas fa-share-alt"></i> اليوتيوب والتواصل</a>
+            <a href="/logout" class="nav-link" style="margin-top: auto; color: #ef4444;"><i class="fas fa-sign-out-alt"></i> خروج</a>
+        </nav>
+        
+        <div id="user-profile" style="margin-top: 2rem; display: flex; align-items: center; gap: 15px; padding: 15px; background: rgba(0, 240, 255, 0.05); border-radius: 16px; border: 1px solid rgba(0, 240, 255, 0.2);"></div>
+    </div>
+
+    <div class="content-wrapper">
+        <div id="selector-view">
+            <div class="content-header">
+                <div>
+                    <h1>اختر سيرفر</h1>
+                    <p>السيرفرات التي تملك فيها صلاحيات الإدارة لتعديل إعدادات Systemy.</p>
+                </div>
+            </div>
+            <div id="guild-list" class="guild-grid-premium"></div>
+        </div>
+
+        <div id="editor-view" style="display: none;">
+            <div class="content-header">
+                <div class="guild-breadcrumb">
+                    <img id="current-guild-icon" src="" class="guild-icon-large" alt="">
+                    <div class="breadcrumb-text">
+                        <h1 id="current-guild-name">اسم السيرفر</h1>
+                        <p id="current-view-title">إعدادات السيرفر المتقدمة</p>
+                    </div>
+                </div>
+                <button class="btn-premium-save" onclick="goBack()"><i class="fas fa-arrow-right"></i> عودة لسيرفرات</button>
+            </div>
+
+            <div class="settings-container">
+                <!-- Tab: General -->
+                <div id="tab-general" class="card-premium settings-tab">
+                    <div class="card-icon"><i class="fas fa-sliders-h"></i></div>
+                    <h3 class="card-title">الإعدادات الأساسية</h3>
+                    <div class="setting-item">
+                        <label class="setting-label">بريفكس البوت (Prefix)</label>
+                        <input type="text" id="prefix" placeholder="!">
+                    </div>
+                    <div class="setting-item">
+                        <label class="setting-label">روم الترحيب (Welcome)</label>
+                        <select id="welcome_channel_id" class="discord-channels"><option value="">جاري التحميل...</option></select>
+                    </div>
+                    <div class="setting-item">
+                        <label class="setting-label">فواصل الرومات (Line URL)</label>
+                        <input type="text" id="line_url" placeholder="https://...">
+                    </div>
+                </div>
+
+                <!-- Tab: Moderation & Detailed Logs -->
+                <div id="tab-moderation" class="card-premium settings-tab" style="display: none;">
+                    <div class="card-icon"><i class="fas fa-clipboard-list"></i></div>
+                    <h3 class="card-title">نظام السجلات التفصيلي</h3>
+                    <div class="settings-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                        <div class="setting-item"><label class="setting-label">سجل التذاكر</label><select id="log_tickets_id" class="discord-channels"></select></div>
+                        <div class="setting-item"><label class="setting-label">سجل التايم أوت</label><select id="log_timeout_id" class="discord-channels"></select></div>
+                        <div class="setting-item"><label class="setting-label">سجل الباند (Ban)</label><select id="log_ban_id" class="discord-channels"></select></div>
+                        <div class="setting-item"><label class="setting-label">سجل دخول/خروج</label><select id="log_join_leave_id" class="discord-channels"></select></div>
+                        <div class="setting-item"><label class="setting-label">سجل الرتب (Roles)</label><select id="log_roles_id" class="discord-channels"></select></div>
+                        <div class="setting-item"><label class="setting-label">سجل الرومات (Channels)</label><select id="log_channels_id" class="discord-channels"></select></div>
+                    </div>
+                </div>
+
+                <!-- Tab: Staff Application -->
+                <div id="tab-staff" class="card-premium settings-tab" style="display: none;">
+                    <div class="card-icon"><i class="fas fa-user-edit"></i></div>
+                    <h3 class="card-title">نظام التقديم للإدارة</h3>
+                    <div class="setting-item">
+                        <label class="setting-label">حالة التقديم</label>
+                        <select id="staff_app_enabled">
+                            <option value="false">مغلق</option>
+                            <option value="true">مفتوح</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label class="setting-label">روم استقبال التقديمات</label>
+                        <select id="staff_app_channel_id" class="discord-channels"></select>
+                    </div>
+                    <div class="setting-item">
+                        <label class="setting-label">روم نتائج التقديم</label>
+                        <select id="staff_app_results_id" class="discord-channels"></select>
+                    </div>
+                    <div class="setting-item">
+                        <label class="setting-label">رتبة الإدارة (عند القبول)</label>
+                        <select id="staff_app_role_id" class="discord-roles"></select>
+                    </div>
+                </div>
+
+                <!-- Tab: Events & Trivia -->
+                <div id="tab-events" class="card-premium settings-tab" style="display: none;">
+                    <div class="card-icon"><i class="fas fa-trophy"></i></div>
+                    <h3 class="card-title">نظام الفعاليات</h3>
+                    <div class="setting-item">
+                        <label class="setting-label">روم الفعاليات</label>
+                        <select id="activity_room_id" class="discord-channels"></select>
+                    </div>
+                    <div class="setting-item">
+                        <label class="setting-label">روم اللفلات</label>
+                        <select id="rank_logs_id" class="discord-channels"></select>
+                    </div>
+                    <div class="setting-item">
+                        <label class="setting-label">بنك أسئلة الفعاليات (سؤال:جواب)</label>
+                        <textarea id="trivia_bank" rows="6" placeholder="مثال: من هو مسجل الهدف:رونالدو"></textarea>
+                    </div>
+                </div>
+
+                <!-- Tab: Social -->
+                <div id="tab-social" class="card-premium settings-tab" style="display: none;">
+                    <div class="card-icon"><i class="fas fa-share-alt"></i></div>
+                    <h3 class="card-title">اليوتيوب والحالة</h3>
+                    <div class="setting-item"><label class="setting-label">روم نشر اليوتيوب</label><select id="youtube_channel_id" class="discord-channels"></select></div>
+                    <div class="setting-item"><label class="setting-label">روم حالة البوت</label><select id="log_status_id" class="discord-channels"></select></div>
+                </div>
+            </div>
+
+            <div class="action-box">
+                <button class="btn-premium-save" onclick="saveSettings()">حفظ كافة التغييرات <i class="fas fa-save"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast-success">✅ تم الحفظ! جاري إعادة تشغيل البوت... 🔄</div>
+
+    <script>
+        let selectedGuildId = null;
+
+        async function init() {
+            const res = await fetch('/api/user-info');
+            const data = await res.json();
+            document.getElementById('user-profile').innerHTML = `
+                <img src="https://cdn.discordapp.com/avatars/${data.user.id}/${data.user.avatar}.png" style="width: 32px; border-radius: 50%;">
+                <span style="font-size: 0.9rem; font-weight: 600;">${data.user.username}</span>
+            `;
+
+            const guildList = document.getElementById('guild-list');
+            data.guilds.forEach(guild => {
+                const icon = guild.icon ? `https://cdn.discordapp.com/icons/${guild.id}/${guild.icon}.png` : 'https://cdn.discordapp.com/embed/avatars/0.png';
+                guildList.innerHTML += `
+                    <div onclick="openEditor('${guild.id}', '${guild.name}', '${icon}')" class="guild-card-premium">
+                        <div class="guild-avatar-border"><img src="${icon}" class="guild-avatar"></div>
+                        <h3>${guild.name}</h3>
+                        <p>${guild.owner ? 'أنت المالك' : 'مسؤول'}</p>
+                    </div>
+                `;
+            });
+        }
+
+            async function openEditor(id, name, icon) {
+            selectedGuildId = id;
+            document.getElementById('selector-view').style.display = 'none';
+            document.getElementById('editor-view').style.display = 'block';
+            document.getElementById('current-guild-name').innerText = name;
+            document.getElementById('current-guild-icon').src = icon;
+
+            const resData = await fetch(`/api/guild-data/${id}`);
+            const guildData = await resData.json();
+            console.log("Fetched Guild Data:", guildData);
+
+            const chanOpts = '<option value="">-- اختر روم --</option>' + 
+                guildData.channels.filter(c => 
+                    c.type === 0 || c.type === 'GUILD_TEXT' || 
+                    c.type === 5 || c.type === 'GUILD_NEWS' ||
+                    c.type === 'text' || c.type === 'news' ||
+                    c.type === 2 || c.type === 'GUILD_VOICE' || c.type === 'voice'
+                ).map(c => `<option value="${c.id}">${c.type === 2 || c.type === 'GUILD_VOICE' || c.type === 'voice' ? '🔊' : '#'} ${c.name}</option>`).join('');
+            
+            const roleOpts = '<option value="">-- اختر رتبة --</option>' + 
+                guildData.roles.map(r => `<option value="${r.id}">@ ${r.name}</option>`).join('');
+
+            document.querySelectorAll('.discord-channels').forEach(s => s.innerHTML = chanOpts);
+            document.querySelectorAll('.discord-roles').forEach(s => s.innerHTML = roleOpts);
+
+            const resConfig = await fetch(`/api/config/${id}`);
+            const config = await resConfig.json();
+            Object.keys(config).forEach(k => {
+                const el = document.getElementById(k);
+                if (el) el.value = config[k];
+            });
+        }
+
+        function showTab(id) {
+            document.querySelectorAll('.settings-tab').forEach(t => t.style.display = 'none');
+            document.getElementById('tab-' + id).style.display = 'block';
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            const titles = {'general':'الإعدادات العامة','moderation':'السجلات والحماية','staff':'تقديم الإدارة','events':'الفعاليات والترفيه','social':'التواصل والحالة'};
+            document.getElementById('current-view-title').innerText = titles[id];
+        }
+
+        async function saveSettings() {
+            const config = {};
+            document.querySelectorAll('input, select, textarea').forEach(i => { if(i.id) config[i.id] = (i.type === 'checkbox' ? i.checked : i.value); });
+            await fetch('/api/update-config', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ guildId: selectedGuildId, config })
+            });
+            const toast = document.getElementById('toast');
+            toast.classList.add('visible');
+            setTimeout(() => toast.classList.remove('visible'), 3000);
+        }
+
+        function goBack() { location.reload(); }
+        init();
+    </script>
+</body>
+</html>
